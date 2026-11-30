@@ -9,7 +9,7 @@ export default function HomeScreen() {
         contentContainerStyle={styles.scrollContent}
         keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}>
-        <View style={styles.headerSection}>
+        <View style={styles.heroSection}>
           <View style={styles.headerTopRow}>
             <View style={styles.brandRow}>
               <View style={styles.brandMark}>
@@ -28,9 +28,9 @@ export default function HomeScreen() {
             <View style={styles.taglineDot} />
             <Text style={styles.tagline}>YOUR CAMPUS. YOUR EVERYDAY ESSENTIALS.</Text>
           </View>
-        </View>
 
-        <View style={styles.heroCard}>
+          <View style={styles.heroDivider} />
+
           <View style={styles.heroMetaRow}>
             <Text style={styles.heroIssueLabel}>EDITION 01 / STUDENT UTILITY</Text>
             <View style={styles.accentBlocksRow}>
@@ -72,19 +72,17 @@ export default function HomeScreen() {
             <TextInput
               style={styles.searchInput}
               placeholder="Find your next campus essential..."
-              placeholderTextColor="#787872"
+              placeholderTextColor="#6E6E68"
             />
           </View>
         </View>
-
-        <View style={styles.sectionDivider} />
 
         <View style={styles.discoverSection}>
           <View style={styles.discoverMetaRow}>
             <View style={styles.editorialPill}>
               <Text style={styles.editorialPillText}>01 / DISCOVER</Text>
             </View>
-            <Text style={styles.discoverMetaNote}>CAMPUS ESSENTIALS</Text>
+            <Text style={styles.discoverMetaNote}>CATEGORY INDEX</Text>
           </View>
 
           <Text style={styles.discoverHeading}>SHOP BY CATEGORY</Text>
@@ -93,14 +91,48 @@ export default function HomeScreen() {
             campus life moving.
           </Text>
 
-          <View style={styles.editorialNoteBox}>
-            <View style={styles.editorialNoteStripe} />
-            <View style={styles.editorialNoteContent}>
-              <Text style={styles.editorialNoteTitle}>BUILT FOR EVERYDAY CAMPUS LIFE</Text>
-              <Text style={styles.editorialNoteText}>
-                Stationery, snacks, study gear, bottles, and room essentials in one place.
-              </Text>
+          <View style={styles.indexHeaderRule} />
+
+          <View style={styles.categoryRow}>
+            <Text style={[styles.categoryNumber, styles.numberOrange]}>01</Text>
+            <View style={styles.categoryTextCol}>
+              <Text style={styles.categoryName}>STUDY GEAR</Text>
+              <Text style={styles.categoryDesc}>Notebooks, pens and stationery.</Text>
             </View>
+            <View style={[styles.categoryAccentBar, styles.accentOrange]} />
+          </View>
+
+          <View style={styles.rowDivider} />
+
+          <View style={styles.categoryRow}>
+            <Text style={[styles.categoryNumber, styles.numberBlue]}>02</Text>
+            <View style={styles.categoryTextCol}>
+              <Text style={styles.categoryName}>SNACKS &amp; DRINKS</Text>
+              <Text style={styles.categoryDesc}>Fuel for long study sessions.</Text>
+            </View>
+            <View style={[styles.categoryAccentBar, styles.accentBlue]} />
+          </View>
+
+          <View style={styles.rowDivider} />
+
+          <View style={styles.categoryRow}>
+            <Text style={[styles.categoryNumber, styles.numberOrange]}>03</Text>
+            <View style={styles.categoryTextCol}>
+              <Text style={styles.categoryName}>CAMPUS ESSENTIALS</Text>
+              <Text style={styles.categoryDesc}>Bottles, bags and everyday gear.</Text>
+            </View>
+            <View style={[styles.categoryAccentBar, styles.accentOrange]} />
+          </View>
+
+          <View style={styles.rowDivider} />
+
+          <View style={styles.categoryRow}>
+            <Text style={[styles.categoryNumber, styles.numberBlue]}>04</Text>
+            <View style={styles.categoryTextCol}>
+              <Text style={styles.categoryName}>ROOM &amp; LIVING</Text>
+              <Text style={styles.categoryDesc}>Everything that makes your space yours.</Text>
+            </View>
+            <View style={[styles.categoryAccentBar, styles.accentBlue]} />
           </View>
         </View>
 
@@ -116,21 +148,19 @@ export default function HomeScreen() {
 const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
-    backgroundColor: '#F5F4F0',
+    backgroundColor: '#171717',
   },
   scrollView: {
     flex: 1,
   },
   scrollContent: {
-    paddingHorizontal: 18,
-    paddingTop: 12,
-    paddingBottom: 96,
+    paddingBottom: 24,
   },
-  headerSection: {
-    paddingBottom: 14,
-    borderBottomWidth: 2,
-    borderBottomColor: '#171717',
-    marginBottom: 18,
+  heroSection: {
+    backgroundColor: '#171717',
+    paddingHorizontal: 18,
+    paddingTop: 14,
+    paddingBottom: 22,
   },
   headerTopRow: {
     flexDirection: 'row',
@@ -147,8 +177,8 @@ const styles = StyleSheet.create({
     width: 30,
     height: 30,
     backgroundColor: '#FF5A1F',
-    borderWidth: 2,
-    borderColor: '#171717',
+    borderWidth: 1.5,
+    borderColor: '#F5F4F0',
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -160,14 +190,14 @@ const styles = StyleSheet.create({
   brandName: {
     fontSize: 26,
     fontWeight: '900',
-    color: '#171717',
+    color: '#F5F4F0',
     letterSpacing: -0.8,
   },
   locationBox: {
     flexShrink: 1,
-    backgroundColor: '#FFFFFF',
-    borderWidth: 1.5,
-    borderColor: '#171717',
+    backgroundColor: '#222220',
+    borderWidth: 1,
+    borderColor: '#3A3A36',
     paddingHorizontal: 8,
     paddingVertical: 5,
     alignItems: 'flex-end',
@@ -175,7 +205,7 @@ const styles = StyleSheet.create({
   locationTitle: {
     fontSize: 9,
     fontWeight: '800',
-    color: '#171717',
+    color: '#F5F4F0',
     letterSpacing: 0.6,
   },
   locationCity: {
@@ -188,7 +218,7 @@ const styles = StyleSheet.create({
   taglineRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginTop: 10,
+    marginTop: 12,
     gap: 8,
   },
   taglineDot: {
@@ -200,26 +230,25 @@ const styles = StyleSheet.create({
     flexShrink: 1,
     fontSize: 11,
     fontWeight: '800',
-    color: '#171717',
+    color: '#F5F4F0',
     letterSpacing: 1,
   },
-  heroCard: {
-    backgroundColor: '#FFFFFF',
-    borderWidth: 2,
-    borderColor: '#171717',
-    padding: 18,
-    marginBottom: 18,
+  heroDivider: {
+    height: 1,
+    backgroundColor: '#2E2E2B',
+    marginTop: 14,
+    marginBottom: 16,
   },
   heroMetaRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginBottom: 14,
+    marginBottom: 12,
   },
   heroIssueLabel: {
     fontSize: 10,
     fontWeight: '800',
-    color: '#171717',
+    color: '#B8F34A',
     letterSpacing: 1,
   },
   accentBlocksRow: {
@@ -229,8 +258,6 @@ const styles = StyleSheet.create({
   accentBlock: {
     width: 10,
     height: 10,
-    borderWidth: 1,
-    borderColor: '#171717',
   },
   accentOrange: {
     backgroundColor: '#FF5A1F',
@@ -248,10 +275,10 @@ const styles = StyleSheet.create({
     marginBottom: 12,
   },
   heroHeadline: {
-    fontSize: 36,
+    fontSize: 38,
     fontWeight: '900',
-    color: '#171717',
-    lineHeight: 42,
+    color: '#F5F4F0',
+    lineHeight: 44,
     letterSpacing: -1,
   },
   heroSecondLine: {
@@ -261,30 +288,26 @@ const styles = StyleSheet.create({
   },
   heroHighlightBox: {
     backgroundColor: '#FFD629',
-    borderWidth: 2,
-    borderColor: '#171717',
     paddingHorizontal: 8,
     paddingVertical: 1,
   },
   heroHighlightText: {
-    fontSize: 34,
+    fontSize: 36,
     fontWeight: '900',
     color: '#171717',
-    lineHeight: 38,
+    lineHeight: 40,
     letterSpacing: -1,
   },
   heroSubtitle: {
     fontSize: 15,
-    fontWeight: '500',
-    color: '#2C2C2A',
+    fontWeight: '400',
+    color: '#BDBDB7',
     lineHeight: 22,
-    marginBottom: 16,
+    marginBottom: 18,
   },
   heroColorRule: {
     flexDirection: 'row',
     height: 6,
-    borderWidth: 1,
-    borderColor: '#171717',
   },
   ruleSegment: {
     flex: 1,
@@ -302,13 +325,19 @@ const styles = StyleSheet.create({
     backgroundColor: '#3568FF',
   },
   searchSection: {
-    marginBottom: 20,
+    backgroundColor: '#222220',
+    borderTopWidth: 1,
+    borderTopColor: '#353531',
+    borderBottomWidth: 3,
+    borderBottomColor: '#FF5A1F',
+    paddingHorizontal: 18,
+    paddingVertical: 18,
   },
   searchLabel: {
     fontSize: 10,
     fontWeight: '800',
-    color: '#171717',
-    letterSpacing: 1.1,
+    color: '#F5F4F0',
+    letterSpacing: 1.2,
     marginBottom: 8,
   },
   searchContainer: {
@@ -341,13 +370,11 @@ const styles = StyleSheet.create({
     color: '#171717',
     paddingVertical: 6,
   },
-  sectionDivider: {
-    height: 1.5,
-    backgroundColor: '#BDBDB7',
-    marginBottom: 20,
-  },
   discoverSection: {
-    marginBottom: 24,
+    backgroundColor: '#F5F4F0',
+    paddingHorizontal: 18,
+    paddingTop: 22,
+    paddingBottom: 20,
   },
   discoverMetaRow: {
     flexDirection: 'row',
@@ -370,70 +397,90 @@ const styles = StyleSheet.create({
   },
   discoverMetaNote: {
     fontSize: 10,
-    fontWeight: '700',
-    color: '#787872',
+    fontWeight: '800',
+    color: '#5C5C57',
     letterSpacing: 1,
   },
   discoverHeading: {
-    fontSize: 24,
+    fontSize: 26,
     fontWeight: '900',
     color: '#171717',
-    letterSpacing: -0.5,
+    letterSpacing: -0.6,
     marginBottom: 8,
   },
   discoverDescription: {
-    fontSize: 15,
+    fontSize: 14,
     fontWeight: '400',
     color: '#2C2C2A',
-    lineHeight: 22,
-    marginBottom: 16,
+    lineHeight: 21,
+    marginBottom: 18,
   },
-  editorialNoteBox: {
+  indexHeaderRule: {
+    height: 2,
+    backgroundColor: '#171717',
+  },
+  categoryRow: {
     flexDirection: 'row',
-    backgroundColor: '#FFFFFF',
-    borderWidth: 1.5,
+    alignItems: 'center',
+    paddingVertical: 14,
+    gap: 14,
+  },
+  categoryNumber: {
+    fontSize: 22,
+    fontWeight: '900',
+    letterSpacing: -0.5,
+    width: 34,
+  },
+  numberOrange: {
+    color: '#FF5A1F',
+  },
+  numberBlue: {
+    color: '#3568FF',
+  },
+  categoryTextCol: {
+    flex: 1,
+  },
+  categoryName: {
+    fontSize: 15,
+    fontWeight: '900',
+    color: '#171717',
+    letterSpacing: 0.4,
+    marginBottom: 2,
+  },
+  categoryDesc: {
+    fontSize: 13,
+    fontWeight: '400',
+    color: '#474742',
+    lineHeight: 18,
+  },
+  categoryAccentBar: {
+    width: 8,
+    height: 24,
+    borderWidth: 1,
     borderColor: '#171717',
   },
-  editorialNoteStripe: {
-    width: 8,
-    backgroundColor: '#FF5A1F',
-    borderRightWidth: 1.5,
-    borderRightColor: '#171717',
-  },
-  editorialNoteContent: {
-    flex: 1,
-    padding: 12,
-  },
-  editorialNoteTitle: {
-    fontSize: 10,
-    fontWeight: '800',
-    color: '#171717',
-    letterSpacing: 0.9,
-    marginBottom: 4,
-  },
-  editorialNoteText: {
-    fontSize: 13,
-    color: '#474742',
-    lineHeight: 19,
+  rowDivider: {
+    height: 1,
+    backgroundColor: '#BDBDB7',
   },
   footer: {
+    backgroundColor: '#171717',
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    paddingTop: 14,
-    borderTopWidth: 1.5,
-    borderTopColor: '#BDBDB7',
+    paddingHorizontal: 18,
+    paddingVertical: 16,
   },
   footerBrand: {
     fontSize: 13,
     fontWeight: '900',
-    color: '#171717',
+    color: '#F5F4F0',
     letterSpacing: -0.3,
   },
   footerNote: {
     fontSize: 10,
     fontWeight: '700',
-    color: '#787872',
+    color: '#BDBDB7',
     letterSpacing: 0.8,
   },
 });
