@@ -94,7 +94,9 @@ export default function HomeScreen() {
           <View style={styles.indexHeaderRule} />
 
           <View style={styles.categoryRow}>
-            <Text style={[styles.categoryNumber, styles.numberOrange]}>01</Text>
+            <View style={[styles.categoryNumBox, styles.accentOrange]}>
+              <Text style={styles.categoryNumberDark}>01</Text>
+            </View>
             <View style={styles.categoryTextCol}>
               <Text style={styles.categoryName}>STUDY GEAR</Text>
               <Text style={styles.categoryDesc}>Notebooks, pens and stationery.</Text>
@@ -105,29 +107,35 @@ export default function HomeScreen() {
           <View style={styles.rowDivider} />
 
           <View style={styles.categoryRow}>
-            <Text style={[styles.categoryNumber, styles.numberBlue]}>02</Text>
+            <View style={[styles.categoryNumBox, styles.accentYellow]}>
+              <Text style={styles.categoryNumberDark}>02</Text>
+            </View>
             <View style={styles.categoryTextCol}>
               <Text style={styles.categoryName}>SNACKS &amp; DRINKS</Text>
               <Text style={styles.categoryDesc}>Fuel for long study sessions.</Text>
             </View>
-            <View style={[styles.categoryAccentBar, styles.accentBlue]} />
+            <View style={[styles.categoryAccentBar, styles.accentYellow]} />
           </View>
 
           <View style={styles.rowDivider} />
 
           <View style={styles.categoryRow}>
-            <Text style={[styles.categoryNumber, styles.numberOrange]}>03</Text>
+            <View style={[styles.categoryNumBox, styles.accentGreen]}>
+              <Text style={styles.categoryNumberDark}>03</Text>
+            </View>
             <View style={styles.categoryTextCol}>
               <Text style={styles.categoryName}>CAMPUS ESSENTIALS</Text>
               <Text style={styles.categoryDesc}>Bottles, bags and everyday gear.</Text>
             </View>
-            <View style={[styles.categoryAccentBar, styles.accentOrange]} />
+            <View style={[styles.categoryAccentBar, styles.accentGreen]} />
           </View>
 
           <View style={styles.rowDivider} />
 
           <View style={styles.categoryRow}>
-            <Text style={[styles.categoryNumber, styles.numberBlue]}>04</Text>
+            <View style={[styles.categoryNumBox, styles.accentBlue]}>
+              <Text style={styles.categoryNumberLight}>04</Text>
+            </View>
             <View style={styles.categoryTextCol}>
               <Text style={styles.categoryName}>ROOM &amp; LIVING</Text>
               <Text style={styles.categoryDesc}>Everything that makes your space yours.</Text>
@@ -425,17 +433,23 @@ const styles = StyleSheet.create({
     paddingVertical: 14,
     gap: 14,
   },
-  categoryNumber: {
-    fontSize: 22,
+  categoryNumBox: {
+    width: 36,
+    height: 36,
+    borderWidth: 1.5,
+    borderColor: '#171717',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  categoryNumberDark: {
+    fontSize: 15,
     fontWeight: '900',
-    letterSpacing: -0.5,
-    width: 34,
+    color: '#171717',
   },
-  numberOrange: {
-    color: '#FF5A1F',
-  },
-  numberBlue: {
-    color: '#3568FF',
+  categoryNumberLight: {
+    fontSize: 15,
+    fontWeight: '900',
+    color: '#FFFFFF',
   },
   categoryTextCol: {
     flex: 1,
